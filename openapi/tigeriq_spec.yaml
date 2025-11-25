@@ -1,0 +1,59 @@
+openapi: 3.0.0
+info:
+  title: TigerIQ API
+  version: 1.0.0
+  description: API specification for the TigerIQ platform.
+paths:
+  /games:
+    get:
+      summary: Retrieve a list of games
+      responses:
+        '200':
+          description: A list of games
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Game'
+components:
+  schemas:
+    Game:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        genre:
+          type: string
+        releaseDate:
+          type: string
+          format: date
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        username:
+          type: string
+        email:
+          type: string
+    MarketplaceItem:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        price:
+          type: number
+          format: float
+security:
+  - api_key: []
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      in: header
+      name: X-API-Key
